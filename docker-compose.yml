@@ -21,6 +21,10 @@ include:
   - dc/podgrab/docker-compose.yml
   - dc/filebrowser/docker-compose.yml
 
+  # --- Books Pipeline ---
+  # - dc/calibre/docker-compose.yml    # Calibre headless (gestion lib + conversion)
+  # - dc/readarr/docker-compose.yml    # Readarr (auto-download livres, port 8787)
+
   # --- Personal & Productivity ---
   - dc/mealie/docker-compose.yml
   - dc/calibre-web/docker-compose.yml

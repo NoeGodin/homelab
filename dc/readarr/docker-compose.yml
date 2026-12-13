@@ -1,0 +1,16 @@
+services:
+  readarr:
+    image: lscr.io/linuxserver/readarr:develop
+    container_name: readarr
+    restart: always
+    ports:
+      - 8787:8787
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${VOLUME_ROOT}/readarr/config:/config
+      - ${DATA_ROOT}:/data
+    networks:
+      - homelab-network

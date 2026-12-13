@@ -1,0 +1,17 @@
+services:
+  calibre:
+    image: lscr.io/linuxserver/calibre:latest
+    container_name: calibre
+    restart: always
+    ports:
+      - 8080:8080  # GUI desktop (KasmVNC)
+      - 8181:8181  # GUI desktop HTTPS
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${VOLUME_ROOT}/calibre/config:/config
+      - ${DATA_ROOT}/books:/books
+    networks:
+      - homelab-network

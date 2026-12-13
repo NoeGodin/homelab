@@ -1,0 +1,21 @@
+services:
+  whishper:
+    image: pluja/whishper:latest
+    container_name: whishper
+    restart: always
+    ports:
+      - 8082:8082
+    environment:
+      - TZ=${TZ}
+      - WHISPER_MODEL=${WHISPER_MODEL:-small}
+      - PUBLIC_INTERNAL_API_HOST=http://localhost:8082
+      - PUBLIC_TRANSLATION_API_HOST=http://localhost:8082
+    volumes:
+      - ${STORAGE_ROOT}/whishper/uploads:/app/uploads
+      - ${STORAGE_ROOT}/whishper/models:/app/models
+    networks:
+      - homelab-network
+
+networks:
+  homelab-network:
+    external: true
